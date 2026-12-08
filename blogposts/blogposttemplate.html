@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- UPDATE ARTICLE TITLE & DESCRIPTION -->
+  <title>Article Title Here | Hour Zero Advisory, LLC</title>
+  <meta name="description" content="Brief summary of this briefing for search engines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B2540',
+            orange: '#E8772E',
+            steel: '#3D5A78',
+            mist: '#B7C7D8',
+            cloud: '#F2F4F7',
+            ink: '#111111'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-navy text-white font-sans antialiased flex flex-col min-h-screen selection:bg-orange selection:text-white">
+
+  <!-- Standardized Header -->
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-steel/50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="block focus:outline-none" aria-label="Hour Zero Advisory, LLC Home">
+        <img src="HourZero-logo-horizontal-reversed.svg" alt="Hour Zero Advisory, LLC" class="h-11 w-auto min-w-[160px]" />
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="index.html" class="text-mist hover:text-white transition-colors pb-1">Home</a>
+        <a href="services.html" class="text-mist hover:text-white transition-colors pb-1">Services</a>
+        <a href="background.html" class="text-mist hover:text-white transition-colors pb-1">Background</a>
+        <a href="blog.html" class="text-white border-b-2 border-orange pb-1">Insights</a>
+        <a href="inquiry.html" class="px-4 py-2 rounded bg-orange text-white font-semibold hover:bg-orange/90 transition-colors">Inquire</a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" class="md:hidden text-mist hover:text-white focus:outline-none" aria-label="Toggle navigation">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-steel/40 px-6 py-4 space-y-3">
+      <a href="index.html" class="block text-mist hover:text-white">Home</a>
+      <a href="services.html" class="block text-mist hover:text-white">Services</a>
+      <a href="background.html" class="block text-mist hover:text-white">Background</a>
+      <a href="blog.html" class="block text-white font-semibold">Insights</a>
+      <a href="inquiry.html" class="inline-block mt-2 px-4 py-2 rounded bg-orange text-white font-semibold">Inquire</a>
+    </div>
+  </header>
+
+  <!-- Main Article Container -->
+  <main class="flex-grow">
+    <article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+      <!-- Back Link -->
+      <a href="blog.html" class="inline-flex items-center gap-2 text-sm text-mist hover:text-white mb-8 transition-colors">
+        <span>&larr;</span> Back to All Insights
+      </a>
+
+      <!-- Article Header -->
+      <header class="mb-10 pb-8 border-b border-steel/40">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-mist mb-4">
+          <!-- DROP IN CATEGORY & DATE -->
+          <span class="text-orange font-semibold uppercase tracking-widest">Category / Topic</span>
+          <span>&bull;</span>
+          <time datetime="2026-12-08">Month DD, YYYY</time>
+          <span>&bull;</span>
+          <span>Hour Zero Advisory Practice</span>
+        </div>
+
+        <!-- DROP IN HEADLINE -->
+        <h1 class="font-display font-bold text-3xl md:text-5xl text-white leading-tight mb-4">
+          Drop Your Briefing Headline Here
+        </h1>
+
+        <!-- DROP IN SUBHEAD / EXECUTIVE SUMMARY -->
+        <p class="text-mist text-lg leading-relaxed">
+          Drop a two-sentence executive summary or thesis statement here to frame the technical discussion for readers.
+        </p>
+      </header>
+
+      <!-- ============================================================== -->
+      <!-- DROP IN BLOG BODY CONTENT BELOW                                -->
+      <!-- ============================================================== -->
+      <div class="space-y-6 text-mist text-base md:text-lg leading-relaxed">
+        <p>
+          Start your opening paragraph here. Keep paragraphs concise and focused on actionable resilience architecture, governance, or recovery engineering.
+        </p>
+
+        <h2 class="font-display font-bold text-2xl text-white pt-4">
+          Section Heading Example
+        </h2>
+        <p>
+          Expand on your technical analysis or architectural guidance here. Use clear subheadings to make complex recovery workflows scannable for both CISOs and infrastructure leads.
+        </p>
+
+        <!-- Highlight Callout Box -->
+        <div class="my-8 p-6 rounded-lg border-l-4 border-orange bg-steel/15">
+          <p class="font-display font-bold text-white text-base mb-1">Key Architectural Takeaway</p>
+          <p class="text-mist text-sm leading-relaxed">
+            Use this callout block to highlight a critical rule of thumb, audit requirement, or recovery sequencing principle.
+          </p>
+        </div>
+
+        <h3 class="font-display font-bold text-xl text-white pt-2">
+          Sub-Section Heading Example
+        </h3>
+        <ul class="space-y-2.5 pl-5 list-disc marker:text-orange">
+          <li>First bullet point detailing a concrete verification step or architectural control.</li>
+          <li>Second bullet point addressing common failure modes during live recovery.</li>
+          <li>Third bullet point outlining measurable success criteria.</li>
+        </ul>
+      </div>
+      <!-- ============================================================== -->
+      <!-- END BLOG BODY CONTENT                                          -->
+      <!-- ============================================================== -->
+
+      <!-- Standardized Article Footer CTA -->
+      <div class="mt-16 pt-10 border-t border-steel/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <p class="font-display font-bold text-lg text-white">Need help validating your recovery posture?</p>
+          <p class="text-mist text-sm">Engage Hour Zero Advisory for fractional leadership or a targeted assessment.</p>
+        </div>
+        <a href="inquiry.html" class="shrink-0 px-6 py-3 rounded bg-orange text-white font-semibold text-sm hover:bg-orange/90 transition-colors">
+          Contact Advisory Team
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Standardized Footer -->
+  <footer class="border-t border-steel/50 bg-navy">
+    <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <img src="HourZero-logo-horizontal-reversed.svg" alt="Hour Zero Advisory, LLC" class="h-9 w-auto mb-3" />
+        <p class="text-mist text-xs">
+          &copy; <span id="year"></span> Hour Zero Advisory, LLC. All rights reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-sm text-mist">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="services.html" class="hover:text-white transition-colors">Services</a>
+        <a href="background.html" class="hover:text-white transition-colors">Background</a>
+        <a href="blog.html" class="hover:text-white transition-colors">Insights</a>
+        <a href="inquiry.html" class="hover:text-white transition-colors">Inquire</a>
+        <span class="text-steel">|</span>
+        <a href="mailto:contact@meethourzero.com" class="hover:text-white transition-colors">contact@meethourzero.com</a>
+        <a href="https://www.linkedin.com/company/YOUR-COMPANY-SLUG" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="LinkedIn">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

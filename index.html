@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hour Zero Advisory, LLC | Enterprise Disaster Recovery & Cyber Resilience</title>
+  <meta name="description" content="Fractional Disaster Recovery leadership, cyber-resilience architecture, and enterprise business continuity consulting." />
+  <link rel="canonical" href="https://www.meethourzero.com/index.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B2540',
+            orange: '#E8772E',
+            steel: '#3D5A78',
+            mist: '#B7C7D8',
+            cloud: '#F2F4F7',
+            ink: '#111111'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-navy text-white font-sans antialiased flex flex-col min-h-screen selection:bg-orange selection:text-white">
+
+  <!-- Standardized Header -->
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-steel/50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="block focus:outline-none" aria-label="Hour Zero Advisory, LLC Home">
+        <img src="HourZero-logo-horizontal-reversed.svg" alt="Hour Zero Advisory, LLC" class="h-11 w-auto min-w-[160px]" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="index.html" class="text-white border-b-2 border-orange pb-1">Home</a>
+        <a href="services.html" class="text-mist hover:text-white transition-colors pb-1">Services</a>
+        <a href="background.html" class="text-mist hover:text-white transition-colors pb-1">Background</a>
+        <a href="blog.html" class="text-mist hover:text-white transition-colors pb-1">Insights</a>
+        <a href="inquiry.html" class="px-4 py-2 rounded bg-orange text-white font-semibold hover:bg-orange/90 transition-colors">Inquire</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden text-mist hover:text-white focus:outline-none" aria-label="Toggle navigation">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-steel/40 px-6 py-4 space-y-3">
+      <a href="index.html" class="block text-white font-semibold">Home</a>
+      <a href="services.html" class="block text-mist hover:text-white">Services</a>
+      <a href="background.html" class="block text-mist hover:text-white">Background</a>
+      <a href="blog.html" class="block text-mist hover:text-white">Insights</a>
+      <a href="inquiry.html" class="inline-block mt-2 px-4 py-2 rounded bg-orange text-white font-semibold">Inquire</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 border-b border-steel/30">
+      <div class="max-w-3xl">
+        <p class="text-mist font-semibold text-xs uppercase tracking-[0.36em] mb-4">
+          Operational Resilience &amp; Cyber Recovery
+        </p>
+        <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight text-white mb-6">
+          Readiness Engineered Before <span class="text-orange">Hour Zero</span> Strikes.
+        </h1>
+        <p class="text-mist text-lg md:text-xl leading-relaxed mb-10">
+          Hour Zero Advisory, LLC delivers executive-level Fractional Disaster Recovery leadership, immutable cyber-recovery architecture, and defensible business continuity programs—without the overhead of a full-time executive hire.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="inquiry.html" class="px-6 py-3.5 rounded bg-orange text-white font-semibold text-sm hover:bg-orange/90 transition-colors">
+            Schedule a Readiness Briefing
+          </a>
+          <a href="services.html" class="px-6 py-3.5 rounded border border-steel text-white font-semibold text-sm hover:border-mist transition-colors">
+            Explore Advisory Services
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Model Overview -->
+    <section class="max-w-6xl mx-auto px-6 py-20 border-b border-steel/30">
+      <div class="mb-12">
+        <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-3">The Advisory Model</h2>
+        <p class="text-mist max-w-2xl">
+          Most organizations invest heavily in backup licensing while leaving recovery governance, dependency mapping, and identity restoration untested. We bridge the gap between infrastructure engineering and board-level risk mandates.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-lg border border-steel/50 bg-steel/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-orange mb-5"></div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Fractional Leadership</h3>
+          <p class="text-mist text-sm leading-relaxed">
+            Embedded principal-level DR and Resilience leadership on a predictable retainer. We chair governance committees, align RTO/RPO tiers with business impact, and guide internal engineering teams.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-lg border border-steel/50 bg-steel/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-orange mb-5"></div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Zero-to-One Program Build</h3>
+          <p class="text-mist text-sm leading-relaxed">
+            End-to-end creation of enterprise Disaster Recovery and Business Continuity frameworks—from CMDB application tiering and runbook automation to audit-ready ISO 22301, NIST, and FFIEC compliance.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-lg border border-steel/50 bg-steel/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-orange mb-5"></div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Empirical Validation</h3>
+          <p class="text-mist text-sm leading-relaxed">
+            Plans fail when they live on paper. We design realistic cyber and infrastructure tabletop simulations and live failover validations that expose single points of failure before an adversary does.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Strip -->
+    <section class="max-w-6xl mx-auto px-6 py-20">
+      <div class="rounded-lg border border-steel/60 bg-steel/15 p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <p class="text-orange font-semibold text-xs uppercase tracking-[0.28em] mb-2">Proven Enterprise Pedigree</p>
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-3">
+            Built for Complex Hybrid &amp; Multi-Cloud Environments
+          </h2>
+          <p class="text-mist text-sm md:text-base leading-relaxed">
+            Grounded in 30 years of enterprise infrastructure engineering and live cyber-recovery execution across healthcare, global manufacturing, and regulated defense environments.
+          </p>
+        </div>
+        <a href="background.html" class="shrink-0 px-6 py-3.5 rounded bg-white text-navy font-semibold text-sm hover:bg-cloud transition-colors">
+          Review Practice Pedigree
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Standardized Footer -->
+  <footer class="border-t border-steel/50 bg-navy">
+    <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <img src="HourZero-logo-horizontal-reversed.svg" alt="Hour Zero Advisory, LLC" class="h-9 w-auto mb-3" />
+        <p class="text-mist text-xs">
+          &copy; <span id="year"></span> Hour Zero Advisory, LLC. All rights reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-sm text-mist">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="services.html" class="hover:text-white transition-colors">Services</a>
+        <a href="background.html" class="hover:text-white transition-colors">Background</a>
+        <a href="blog.html" class="hover:text-white transition-colors">Insights</a>
+        <a href="inquiry.html" class="hover:text-white transition-colors">Inquire</a>
+        <span class="text-steel">|</span>
+        <!-- EMAIL PLACEHOLDER: Replace href and text when ready -->
+        <a href="mailto:contact@meethourzero.com" class="hover:text-white transition-colors">contact@meethourzero.com</a>
+        <!-- LINKEDIN PLACEHOLDER: Replace href with full company LinkedIn URL -->
+        <a href="https://www.linkedin.com/company/YOUR-COMPANY-SLUG" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="LinkedIn">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
