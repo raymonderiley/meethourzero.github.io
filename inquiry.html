@@ -30,6 +30,25 @@
       }
     }
   </script>
+  <style>
+    .print-only { display: none; }
+    #inquiry-form.hidden, #inquiry-summary.hidden, #form-status.hidden { display: none; }
+    /* Print or "Save as PDF" shows only the inquiry summary, in dark ink on white */
+    @media print {
+      body { background: #fff !important; }
+      body * { visibility: hidden; }
+      #inquiry-summary, #inquiry-summary * { visibility: visible; }
+      #inquiry-summary {
+        position: absolute; top: 0; left: 0; width: 100%;
+        border: none !important; background: #fff !important; padding: 0 !important;
+      }
+      #inquiry-summary, #inquiry-summary h2, #inquiry-summary dd, #inquiry-summary p { color: #0B2540 !important; }
+      #inquiry-summary dt { color: #3D5A78 !important; }
+      #inquiry-summary dl { border-color: #B7C7D8 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block; }
+    }
+  </style>
 </head>
 <body class="bg-navy text-white font-sans antialiased flex flex-col min-h-screen selection:bg-orange selection:text-white">
 
@@ -166,6 +185,37 @@
           <!-- Status message (announced to screen readers) -->
           <div id="form-status" class="hidden rounded px-4 py-3 text-sm" role="status" aria-live="polite"></div>
         </form>
+
+        <!-- Confirmation summary: shown after a successful send, replaces the form -->
+        <section id="inquiry-summary" class="hidden p-8 rounded-lg border border-steel/60 bg-steel/10 space-y-6" aria-labelledby="summary-title" tabindex="-1">
+          <div class="space-y-2">
+            <p class="text-mist font-semibold text-xs uppercase tracking-[0.36em]">Inquiry Received</p>
+            <h2 id="summary-title" class="font-display font-bold text-2xl text-white">Thank you. Here's what you sent us.</h2>
+            <p class="text-mist text-sm leading-relaxed">
+              We will reply to the email address below. Keep a copy for your records using the button at the bottom.
+            </p>
+            <p class="print-only text-sm">Hour Zero Advisory, LLC &middot; contact@meethourzero.com &middot; meethourzero.com</p>
+          </div>
+
+          <dl class="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm border-t border-steel/40 pt-6">
+            <div><dt class="text-xs uppercase tracking-wider text-mist mb-1">Submitted</dt><dd id="sum-date" class="text-white"></dd></div>
+            <div><dt class="text-xs uppercase tracking-wider text-mist mb-1">Name</dt><dd id="sum-name" class="text-white"></dd></div>
+            <div><dt class="text-xs uppercase tracking-wider text-mist mb-1">Work Email</dt><dd id="sum-email" class="text-white break-all"></dd></div>
+            <div><dt class="text-xs uppercase tracking-wider text-mist mb-1">Phone</dt><dd id="sum-phone" class="text-white"></dd></div>
+            <div><dt class="text-xs uppercase tracking-wider text-mist mb-1">Organization</dt><dd id="sum-org" class="text-white"></dd></div>
+            <div><dt class="text-xs uppercase tracking-wider text-mist mb-1">Area of Interest</dt><dd id="sum-service" class="text-white"></dd></div>
+            <div class="sm:col-span-2"><dt class="text-xs uppercase tracking-wider text-mist mb-1">Objectives &amp; Timeline</dt><dd id="sum-message" class="text-white whitespace-pre-line leading-relaxed"></dd></div>
+          </dl>
+
+          <div class="no-print flex flex-wrap items-center gap-4 pt-2 border-t border-steel/40">
+            <button type="button" id="print-btn" class="px-6 py-3 rounded bg-orange text-white font-semibold text-sm hover:bg-orange/90 transition-colors">
+              Print or Save a Copy
+            </button>
+            <button type="button" id="new-inquiry-btn" class="px-6 py-3 rounded border border-mist/60 text-white font-semibold text-sm hover:border-white transition-colors">
+              Send Another Inquiry
+            </button>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -222,6 +272,41 @@
             : 'bg-orange/15 border border-orange/60 text-white');
     }
 
+    // ---------- Confirmation summary ----------
+    const summary = document.getElementById('inquiry-summary');
+
+    function setText(id, value) {
+      // textContent (not innerHTML) so typed text is always shown as plain text
+      document.getElementById(id).textContent = value;
+    }
+
+    function showSummary(data) {
+      setText('sum-date', new Date().toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' }));
+      setText('sum-name', data.name);
+      setText('sum-email', data.email);
+      setText('sum-phone', data.phone);
+      setText('sum-org', data.org);
+      setText('sum-service', data.service);
+      setText('sum-message', data.details);
+
+      form.reset();
+      statusBox.className = 'hidden';
+      form.classList.add('hidden');
+      summary.classList.remove('hidden');
+      summary.focus();
+      summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('print-btn').addEventListener('click', function () {
+      window.print();
+    });
+
+    document.getElementById('new-inquiry-btn').addEventListener('click', function () {
+      summary.classList.add('hidden');
+      form.classList.remove('hidden');
+      document.getElementById('sender-name').focus();
+    });
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
@@ -264,8 +349,14 @@
         const result = await response.json();
 
         if (response.ok && result.success) {
-          form.reset();
-          showStatus('Thank you. Your inquiry has been received, and we will be in touch soon.', true);
+          showSummary({
+            name: name,
+            email: email,
+            phone: phone,
+            org: org,
+            service: document.getElementById('service-area').selectedOptions[0].textContent.trim(),
+            details: details
+          });
         } else {
           throw new Error(result.message || 'Submission failed');
         }
